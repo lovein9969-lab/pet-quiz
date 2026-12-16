@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge B1 Preliminary (PET) 單字測驗與 30 份完整模擬檢定</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --primary: #1e40af;
+      --primary-dark: #172554;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #172554, #1d4ed8);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 4px 14px rgba(23, 37, 84, 0.25);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline.active, .btn-outline:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .btn-light {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-light:hover { background: rgba(255,255,255,0.26); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.84rem; }
+
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .alpha-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .prompt-box {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      margin-bottom: 18px;
+    }
+    .prompt-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .prompt-main {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .prompt-sub { color: var(--muted); font-size: 0.94rem; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .option-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .feedback {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .feedback.ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .feedback.no { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 9px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .exam-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .exam-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
+    }
+
+    .section-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin: 20px 0 12px;
+      font-size: 1rem;
+    }
+    .notice-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+    .exam-q {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .mc-choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-top: 6px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .mc-choice:hover { background: #f1f5f9; }
+    .story-frames {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .frame-box {
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .frame-emoji { font-size: 2.1rem; display: block; margin-bottom: 6px; }
+    .kw-chip {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .pill-ok { background: var(--success-bg); color: var(--success); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .pill-no { background: var(--danger-bg); color: var(--danger); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>🎓 Cambridge B1 Preliminary (PET) 單字與 30 份完整模擬檢定</h1>
+        <p>免登入永久使用｜A–Z 純中文單字測驗｜30 份實戰考卷（告示閱讀＋長文閱讀＋克漏字＋看圖寫作與範文）</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-light btn-sm" onclick="downloadOfflineHtml()">💾 下載離線永久版</button>
+        <button class="btn btn-light btn-sm" onclick="speakText('Cambridge B1 Preliminary English Test')">🔊 測試發音</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="vocab-tab" onclick="switchTab('vocab-tab')">📘 PET B1 單字測驗（A–Z）</button>
+      <button class="tab-btn" data-tab="mock-tab" onclick="switchTab('mock-tab')">🏆 完整模擬檢定（30 份考卷）</button>
+      <button class="tab-btn" data-tab="history-tab" onclick="switchTab('history-tab')">📊 練習與模考紀錄</button>
+    </div>
+
+    <!-- 分頁 1：PET B1 單字測驗 -->
+    <section id="vocab-tab" class="panel active">
+      <div class="card">
+        <div class="controls-grid">
+          <div>
+            <label for="mode-select">測驗模式</label>
+            <select id="mode-select" onchange="startVocabRound()">
+              <option value="zh2en_spell">中翻英拼字（純中文出題，不顯示英文）</option>
+              <option value="zh2en_mc">中翻英選擇題（純中文題目）</option>
+              <option value="en2zh_mc">英翻中選擇題（聽讀英文選中文）</option>
+            </select>
+          </div>
+          <div>
+            <label for="count-select">每回合題數</label>
+            <select id="count-select" onchange="startVocabRound()">
+              <option value="10">10 題</option>
+              <option value="15" selected>15 題</option>
+              <option value="20">20 題</option>
+              <option value="30">30 題</option>
+            </select>
+          </div>
+          <div>
+            <label>字母篩選控制</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn btn-outline btn-sm" onclick="setLetter('ALL')">全部單字</button>
+              <button class="btn btn-primary btn-sm" onclick="startVocabRound()">🔄 重新出題</button>
+            </div>
+          </div>
+        </div>
+        <label>依開頭字母篩選 A–Z</label>
+        <div id="alpha-bar" class="alpha-bar"></div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar">
+          <span id="q-progress">題目 1 / 15</span>
+          <span id="q-score">得分：0</span>
+          <span id="q-timer">⏱ 00:00</span>
+        </div>
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：30 份完整模擬檢定 -->
+    <section id="mock-tab" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0; font-size:1.15rem;">選擇 PET B1 模擬檢定試卷（共 30 份｜每份 18 題閱讀＋1 篇看圖寫作，滿分 100 分）</h2>
+        <p style="color:var(--muted); margin-top:4px; font-size:0.92rem;">
+          每份考卷完整包含：<strong>Part 1 告示與短訊息閱讀（5 題）</strong>、<strong>Part 2 長篇短文閱讀理解（5 題）</strong>、<strong>Part 3 閱讀綜合克漏字（8 題）</strong>、<strong>Part 4 看圖寫故事（約 100 字，含自動評分與高分範文）</strong>。
+        </p>
+        <div id="exam-selector" class="exam-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar">
+          <span id="exam-title-bar">PET 模擬試卷 01</span>
+          <span id="exam-timer">⏱ 00:00</span>
+          <button class="btn btn-success btn-sm" onclick="submitMockExam()">✅ 交卷並批改（含寫作評分）</button>
+        </div>
+        <div id="exam-body"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" onclick="submitMockExam()">✅ 交卷並查看詳細解析與寫作範文</button>
+          <button class="btn btn-outline" onclick="renderMockExam(currentExamIndex)">🔄 重做本份試卷</button>
+        </div>
+        <div id="exam-result"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：練習紀錄 -->
+    <section id="history-tab" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.15rem;">本機測驗與模考歷史統計</h2>
+          <button class="btn btn-outline btn-sm" onclick="clearHistory()">🗑️ 清除本機紀錄</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total-runs">0</div>
+            <div class="stat-label">累計完成測驗／模考次數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-today-runs">0</div>
+            <div class="stat-label">今日練習次數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-avg-score">0%</div>
+            <div class="stat-label">平均得分</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-best-score">0%</div>
+            <div class="stat-label">最高得分紀錄</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>日期時間</th>
+                <th>測驗／試卷名稱</th>
+                <th>總得分</th>
+                <th>耗時</th>
+                <th>評等</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 依據 B1 Preliminary (PET) Vocabulary List 建置之核心詞彙庫（純繁體中文釋義）
+    const PET_VOCAB = [
+      { en: "ability", zh: "能力", pos: "n.", ex: "She has the ability to solve complex puzzles quickly." },
+      { en: "abroad", zh: "在國外；到國外", pos: "adv.", ex: "Many university students study abroad for a semester." },
+      { en: "absent", zh: "缺席的", pos: "adj.", ex: "Three students were absent because of the flu." },
+      { en: "accept", zh: "接受", pos: "v.", ex: "He was delighted to accept the internship offer." },
+      { en: "accommodation", zh: "住宿", pos: "n.", ex: "We booked affordable accommodation near the station." },
+      { en: "accurate", zh: "準確的", pos: "adj.", ex: "Make sure your measurements are accurate." },
+      { en: "achieve", zh: "達成；實現", pos: "v.", ex: "You can achieve your goal with steady practice." },
+      { en: "advantage", zh: "優點；優勢", pos: "n.", ex: "Speaking two languages is a big advantage." },
+      { en: "advertisement", zh: "廣告", pos: "n.", ex: "I saw an advertisement for a summer camp." },
+      { en: "afford", zh: "負擔得起", pos: "v.", ex: "We cannot afford a brand-new car right now." },
+      { en: "ambition", zh: "抱負；志向", pos: "n.", ex: "Her ambition is to become a marine biologist." },
+      { en: "ancient", zh: "古老的；古代的", pos: "adj.", ex: "Tourists explored the ancient temple ruins." },
+      { en: "announce", zh: "宣布", pos: "v.", ex: "The principal will announce the winners tomorrow." },
+      { en: "anxious", zh: "焦慮的；擔心的", pos: "adj.", ex: "He felt anxious before his driving test." },
+      { en: "apologise", zh: "道歉", pos: "v.", ex: "She wrote a note to apologise for being late." },
+      { en: "application", zh: "申請；申請表", pos: "n.", ex: "Fill out the online application before Friday." },
+      { en: "appointment", zh: "預約；約會", pos: "n.", ex: "I have a dental appointment at three o'clock." },
+      { en: "architect", zh: "建築師", pos: "n.", ex: "The architect designed an eco-friendly library." },
+      { en: "arrange", zh: "安排；整理", pos: "v.", ex: "Let's arrange a meeting for next Tuesday." },
+      { en: "atmosphere", zh: "氣氛；大氣層", pos: "n.", ex: "The café has a warm and relaxing atmosphere." },
+      { en: "attend", zh: "出席；參加", pos: "v.", ex: "Over two hundred guests attended the ceremony." },
+      { en: "attitude", zh: "態度", pos: "n.", ex: "A positive attitude helps when facing challenges." },
+      { en: "audience", zh: "觀眾；聽眾", pos: "n.", ex: "The audience clapped loudly after the performance." },
+      { en: "available", zh: "可獲得的；有空的", pos: "adj.", ex: "Tickets are still available at the box office." },
+      { en: "avoid", zh: "避免", pos: "v.", ex: "Leave early to avoid heavy morning traffic." },
+      { en: "backpacker", zh: "背包客", pos: "n.", ex: "The backpacker stayed at a youth hostel." },
+      { en: "bargain", zh: "特價品；便宜貨", pos: "n.", ex: "This winter coat was a real bargain at half price." },
+      { en: "behaviour", zh: "行為；舉止", pos: "n.", ex: "Good behaviour is expected on the school trip." },
+      { en: "benefit", zh: "益處；受益", pos: "n./v.", ex: "Regular exercise brings many health benefits." },
+      { en: "bestseller", zh: "暢銷書（或商品）", pos: "n.", ex: "Her mystery novel became an international bestseller." },
+      { en: "biography", zh: "傳記", pos: "n.", ex: "I am reading a biography of a famous inventor." },
+      { en: "boarding pass", zh: "登機證", pos: "n.", ex: "Show your passport and boarding pass at the gate." },
+      { en: "border", zh: "邊界；邊緣", pos: "n.", ex: "The train crossed the border at midnight." },
+      { en: "bother", zh: "打擾；費心", pos: "v.", ex: "Sorry to bother you while you are working." },
+      { en: "brilliant", zh: "極好的；才華橫溢的", pos: "adj.", ex: "That was a brilliant solution to the problem." },
+      { en: "brochure", zh: "小冊子；手冊", pos: "n.", ex: "Pick up a travel brochure at the information desk." },
+      { en: "calculate", zh: "計算", pos: "v.", ex: "Use a calculator to calculate the total cost." },
+      { en: "candidate", zh: "考生；候選人", pos: "n.", ex: "Every candidate must bring an ID card to the exam." },
+      { en: "canteen", zh: "食堂；餐廳", pos: "n.", ex: "Students eat hot lunches in the school canteen." },
+      { en: "career", zh: "職業生涯", pos: "n.", ex: "He started his career as a junior reporter." },
+      { en: "celebrity", zh: "名人", pos: "n.", ex: "A local celebrity opened the charity event." },
+      { en: "certificate", zh: "證書", pos: "n.", ex: "She received a certificate for completing the course." },
+      { en: "challenging", zh: "具挑戰性的", pos: "adj.", ex: "Climbing the steep trail was challenging but fun." },
+      { en: "championship", zh: "錦標賽", pos: "n.", ex: "Our school team reached the national championship." },
+      { en: "charity", zh: "慈善機構", pos: "n.", ex: "They raised money for an animal rescue charity." },
+      { en: "climate", zh: "氣候", pos: "n.", ex: "The island enjoys a mild climate all year round." },
+      { en: "colleague", zh: "同事", pos: "n.", ex: "My colleague helped me prepare the presentation." },
+      { en: "communicate", zh: "溝通；交流", pos: "v.", ex: "Emails allow teams to communicate easily." },
+      { en: "concentrate", zh: "專心", pos: "v.", ex: "Turn off your phone so you can concentrate." },
+      { en: "confident", zh: "有自信的", pos: "adj.", ex: "Practice made her feel confident on stage." },
+      { en: "confirm", zh: "確認", pos: "v.", ex: "Please confirm your hotel reservation by email." },
+      { en: "convenient", zh: "方便的", pos: "adj.", ex: "The subway station is very convenient for commuters." },
+      { en: "convince", zh: "說服", pos: "v.", ex: "He managed to convince his parents to let him join." },
+      { en: "courage", zh: "勇氣", pos: "n.", ex: "It takes courage to speak in front of a crowd." },
+      { en: "currency", zh: "貨幣", pos: "n.", ex: "You can exchange foreign currency at the airport." },
+      { en: "curriculum", zh: "課程", pos: "n.", ex: "Coding is now part of the school curriculum." },
+      { en: "damage", zh: "損害；損壞", pos: "n./v.", ex: "Strong winds caused serious damage to the roof." },
+      { en: "declare", zh: "宣布；申報", pos: "v.", ex: "Passengers must declare goods at customs." },
+      { en: "decrease", zh: "減少", pos: "n./v.", ex: "Turning off unused lights helps decrease energy bills." },
+      { en: "definitely", zh: "肯定地；絕對地", pos: "adv.", ex: "I will definitely visit that museum again." },
+      { en: "delay", zh: "延誤；延期", pos: "n./v.", ex: "Heavy fog caused a two-hour flight delay." },
+      { en: "deliver", zh: "運送；遞送", pos: "v.", ex: "The courier will deliver the parcel this afternoon." },
+      { en: "departure", zh: "離開；出發", pos: "n.", ex: "Check the departure board for your gate number." },
+      { en: "depend", zh: "取決於；依賴", pos: "v.", ex: "Our picnic plans depend on the weekend weather." },
+      { en: "deposit", zh: "押金；訂金；存款", pos: "n.", ex: "You need to pay a small deposit to book the hall." },
+      { en: "destination", zh: "目的地", pos: "n.", ex: "Kyoto is a popular destination in autumn." },
+      { en: "detective", zh: "偵探", pos: "n.", ex: "The detective found an important clue near the door." },
+      { en: "develop", zh: "發展；開發", pos: "v.", ex: "Reading daily helps develop strong vocabulary." },
+      { en: "disappear", zh: "消失", pos: "v.", ex: "The mist disappeared once the sun came out." },
+      { en: "disappointed", zh: "感到失望的", pos: "adj.", ex: "Fans were disappointed when the match was cancelled." },
+      { en: "discount", zh: "折扣", pos: "n.", ex: "Students get a twenty percent discount on tickets." },
+      { en: "documentary", zh: "紀錄片", pos: "n.", ex: "We watched a fascinating wildlife documentary." },
+      { en: "earn", zh: "賺取", pos: "v.", ex: "He worked part-time to earn money for a bicycle." },
+      { en: "education", zh: "教育", pos: "n.", ex: "Good education opens many doors for the future." },
+      { en: "efficient", zh: "有效率的", pos: "adj.", ex: "Solar panels are an efficient way to produce power." },
+      { en: "embarrassed", zh: "感到尷尬的", pos: "adj.", ex: "I felt embarrassed when I forgot his name." },
+      { en: "emergency", zh: "緊急情況", pos: "n.", ex: "Call this number only in an emergency." },
+      { en: "employee", zh: "員工", pos: "n.", ex: "Every employee receives safety training." },
+      { en: "encourage", zh: "鼓勵", pos: "v.", ex: "Teachers encourage students to ask questions." },
+      { en: "enormous", zh: "巨大的", pos: "adj.", ex: "An enormous whale swam past the research boat." },
+      { en: "enquiry", zh: "詢問", pos: "n.", ex: "Send your booking enquiry to the hotel desk." },
+      { en: "environment", zh: "環境", pos: "n.", ex: "Recycling plastic helps protect the environment." },
+      { en: "equipment", zh: "設備；裝備", pos: "n.", ex: "Check all climbing equipment before starting." },
+      { en: "essential", zh: "必要的；不可或缺的", pos: "adj.", ex: "Clean water is essential for all living things." },
+      { en: "exhibition", zh: "展覽", pos: "n.", ex: "The art gallery is hosting a photography exhibition." },
+      { en: "expedition", zh: "遠征；探險隊", pos: "n.", ex: "Scientists joined an expedition to Antarctica." },
+      { en: "experience", zh: "經驗；經歷", pos: "n./v.", ex: "Volunteering was a valuable life experience." },
+      { en: "experiment", zh: "實驗", pos: "n.", ex: "We conducted a chemistry experiment in the lab." },
+      { en: "facilities", zh: "設施", pos: "n.", ex: "The sports centre has modern swimming facilities." },
+      { en: "familiar", zh: "熟悉的", pos: "adj.", ex: "Her voice sounded very familiar on the phone." },
+      { en: "fashionable", zh: "時髦的", pos: "adj.", ex: "Recycled jackets are becoming very fashionable." },
+      { en: "forbidden", zh: "禁止的", pos: "adj.", ex: "Taking flash photos is forbidden inside the museum." },
+      { en: "forecast", zh: "預報", pos: "n.", ex: "The weather forecast predicts sunny skies tomorrow." },
+      { en: "fortnight", zh: "兩星期", pos: "n.", ex: "We are going to Spain for a fortnight in July." },
+      { en: "fortunately", zh: "幸運地", pos: "adv.", ex: "Fortunately, nobody was hurt in the minor accident." },
+      { en: "frightened", zh: "感到害怕的", pos: "adj.", ex: "The puppy was frightened by the loud fireworks." },
+      { en: "gallery", zh: "畫廊；美術館", pos: "n.", ex: "Local artists displayed paintings in the gallery." },
+      { en: "generous", zh: "慷慨的", pos: "adj.", ex: "It was generous of you to share your notes." },
+      { en: "government", zh: "政府", pos: "n.", ex: "The government built new cycle paths across town." },
+      { en: "graduate", zh: "畢業（生）", pos: "v./n.", ex: "She will graduate from college next June." },
+      { en: "grateful", zh: "感激的", pos: "adj.", ex: "We are grateful for all your helpful advice." },
+      { en: "guidebook", zh: "旅遊指南", pos: "n.", ex: "The guidebook recommends several quiet cafés." },
+      { en: "guilty", zh: "內疚的；有罪的", pos: "adj.", ex: "He felt guilty for breaking his sister's mug." },
+      { en: "habit", zh: "習慣", pos: "n.", ex: "Reading before bed is a wonderful habit." },
+      { en: "harbour", zh: "港口", pos: "n.", ex: "Fishing boats returned to the harbour at sunset." },
+      { en: "headline", zh: "頭條新聞", pos: "n.", ex: "The science discovery made the front-page headline." },
+      { en: "helmet", zh: "安全帽", pos: "n.", ex: "Always fasten your helmet before riding a bike." },
+      { en: "historic", zh: "具歷史意義的", pos: "adj.", ex: "We walked around the historic old town." },
+      { en: "honest", zh: "誠實的", pos: "adj.", ex: "An honest person always tells the truth." },
+      { en: "humid", zh: "潮濕的", pos: "adj.", ex: "Summer afternoons in Taiwan are hot and humid." },
+      { en: "identify", zh: "辨認；識別", pos: "v.", ex: "Can you identify this bird from the photo?" },
+      { en: "imagination", zh: "想像力", pos: "n.", ex: "Writing stories requires a lively imagination." },
+      { en: "immediately", zh: "立刻；馬上", pos: "adv.", ex: "Please reply to this message immediately." },
+      { en: "impressed", zh: "印象深刻的", pos: "adj.", ex: "The judges were impressed by her clear speech." },
+      { en: "improve", zh: "改善；進步", pos: "v.", ex: "Listening to podcasts helps improve comprehension." },
+      { en: "incredible", zh: "難以置信的", pos: "adj.", ex: "The view from the mountain peak was incredible." },
+      { en: "independent", zh: "獨立的", pos: "adj.", ex: "Living alone taught him to be more independent." },
+      { en: "influence", zh: "影響", pos: "n./v.", ex: "Good coaches positively influence young athletes." },
+      { en: "ingredient", zh: "成分；食材", pos: "n.", ex: "Fresh basil is the key ingredient in this sauce." },
+      { en: "injure", zh: "使受傷", pos: "v.", ex: "Warm up properly so you do not injure your ankle." },
+      { en: "inspire", zh: "啟發；激勵", pos: "v.", ex: "Her speech inspired students to protect oceans." },
+      { en: "install", zh: "安裝", pos: "v.", ex: "We need to install the latest software update." },
+      { en: "instructions", zh: "指示；說明書", pos: "n.", ex: "Read the instructions carefully before assembling." },
+      { en: "intelligent", zh: "聰明的", pos: "adj.", ex: "Dolphins are highly intelligent sea creatures." },
+      { en: "international", zh: "國際的", pos: "adj.", ex: "The city hosts an international film festival." },
+      { en: "interrupt", zh: "打斷", pos: "v.", ex: "It is polite not to interrupt when someone speaks." },
+      { en: "interview", zh: "面試；採訪", pos: "n./v.", ex: "She prepared carefully for her job interview." },
+      { en: "invention", zh: "發明物", pos: "n.", ex: "The printing press was a world-changing invention." },
+      { en: "jealous", zh: "嫉妒的", pos: "adj.", ex: "Try not to feel jealous of others' success." },
+      { en: "jewellery", zh: "珠寶首飾", pos: "n.", ex: "She kept her silver jewellery in a wooden box." },
+      { en: "journalist", zh: "記者", pos: "n.", ex: "The journalist interviewed the winning athlete." },
+      { en: "journey", zh: "旅程", pos: "n.", ex: "The train journey across the mountains took four hours." },
+      { en: "keen", zh: "熱衷的；敏銳的", pos: "adj.", ex: "He is keen on photography and wildlife." },
+      { en: "knowledge", zh: "知識", pos: "n.", ex: "Books expand our knowledge of the world." },
+      { en: "laboratory", zh: "實驗室", pos: "n.", ex: "Wear safety goggles inside the chemistry laboratory." },
+      { en: "landscape", zh: "風景；地貌", pos: "n.", ex: "The painter captured the snowy mountain landscape." },
+      { en: "lawyer", zh: "律師", pos: "n.", ex: "The lawyer explained the contract terms clearly." },
+      { en: "lecture", zh: "演講；講座", pos: "n.", ex: "We attended a fascinating astronomy lecture." },
+      { en: "leisure", zh: "休閒", pos: "n.", ex: "Cycling is my favorite leisure activity." },
+      { en: "librarian", zh: "圖書館員", pos: "n.", ex: "The librarian helped me find historical maps." },
+      { en: "literature", zh: "文學", pos: "n.", ex: "She studies modern English literature at college." },
+      { en: "location", zh: "地點；位置", pos: "n.", ex: "The hotel has a central location near the beach." },
+      { en: "luggage", zh: "行李", pos: "n.", ex: "Do not leave your luggage unattended at the airport." },
+      { en: "luxury", zh: "奢華；奢侈品", pos: "n.", ex: "Staying at a seaside resort felt like a real luxury." },
+      { en: "magnificent", zh: "壯麗的；宏偉的", pos: "adj.", ex: "The ancient cathedral looked magnificent at night." },
+      { en: "manage", zh: "管理；設法做到", pos: "v.", ex: "How did you manage to finish the project so fast?" },
+      { en: "marvellous", zh: "極好的；了不起的", pos: "adj.", ex: "We had a marvellous time at the concert." },
+      { en: "measure", zh: "測量", pos: "v./n.", ex: "Measure the width of the window before buying curtains." },
+      { en: "membership", zh: "會員資格", pos: "n.", ex: "Gym membership includes free swimming pool access." },
+      { en: "mention", zh: "提及", pos: "v.", ex: "Did she mention what time the train arrives?" },
+      { en: "method", zh: "方法", pos: "n.", ex: "This is an effective method for learning vocabulary." },
+      { en: "miserable", zh: "悲慘的；痛苦的", pos: "adj.", ex: "Cold rain made the campers feel miserable." },
+      { en: "monument", zh: "紀念碑", pos: "n.", ex: "Tourists gathered around the historic monument." },
+      { en: "mystery", zh: "神祕事物；懸疑", pos: "n.", ex: "How the ancient stones were moved remains a mystery." },
+      { en: "nationality", zh: "國籍", pos: "n.", ex: "Write your full name and nationality on the form." },
+      { en: "necessary", zh: "必要的", pos: "adj.", ex: "A passport is necessary for international travel." },
+      { en: "neighbourhood", zh: "社區；鄰近地區", pos: "n.", ex: "Our neighbourhood has a quiet park and a library." },
+      { en: "nervous", zh: "緊張的", pos: "adj.", ex: "Take a deep breath if you feel nervous." },
+      { en: "noticeboard", zh: "布告欄", pos: "n.", ex: "Check the school noticeboard for club schedules." },
+      { en: "novelist", zh: "小說家", pos: "n.", ex: "The novelist spent three years writing this book." },
+      { en: "obvious", zh: "明顯的", pos: "adj.", ex: "It was obvious that everyone enjoyed the show." },
+      { en: "occasion", zh: "場合；時機", pos: "n.", ex: "Graduation is a special family occasion." },
+      { en: "occupation", zh: "職業", pos: "n.", ex: "Please state your current occupation on the card." },
+      { en: "opportunity", zh: "機會", pos: "n.", ex: "Don't miss this opportunity to practice English." },
+      { en: "orchestra", zh: "管弦樂團", pos: "n.", ex: "She plays the cello in the youth orchestra." },
+      { en: "ordinary", zh: "普通的；平凡的", pos: "adj.", ex: "What started as an ordinary day became unforgettable." },
+      { en: "organise", zh: "籌辦；組織", pos: "v.", ex: "Students helped organise the charity book sale." },
+      { en: "original", zh: "原創的；原本的", pos: "adj.", ex: "Keep the original receipt in case of exchange." },
+      { en: "passenger", zh: "乘客", pos: "n.", ex: "Every passenger must fasten their seat belt." },
+      { en: "passport", zh: "護照", pos: "n.", ex: "Check that your passport is valid before flying." },
+      { en: "patient", zh: "有耐心的；病人", pos: "adj./n.", ex: "A good teacher is always patient with beginners." },
+      { en: "pavement", zh: "人行道", pos: "n.", ex: "Walk safely on the pavement away from cars." },
+      { en: "pedestrian", zh: "行人", pos: "n.", ex: "Drivers must stop at the pedestrian crossing." },
+      { en: "performance", zh: "表演；表現", pos: "n.", ex: "The band gave an energetic live performance." },
+      { en: "permanent", zh: "永久的", pos: "adj.", ex: "She was offered a permanent position at the firm." },
+      { en: "permission", zh: "許可", pos: "n.", ex: "Ask your parents for permission before signing up." },
+      { en: "persuade", zh: "說服", pos: "v.", ex: "We persuaded him to join our hiking group." },
+      { en: "pharmacy", zh: "藥局", pos: "n.", ex: "You can buy sunscreen and bandages at the pharmacy." },
+      { en: "pollution", zh: "汙染", pos: "n.", ex: "Using public transport helps reduce air pollution." },
+      { en: "population", zh: "人口", pos: "n.", ex: "The city's population has grown rapidly." },
+      { en: "postpone", zh: "延期", pos: "v.", ex: "We had to postpone the match due to heavy rain." },
+      { en: "predict", zh: "預測", pos: "v.", ex: "It is hard to predict next month's weather accurately." },
+      { en: "prescription", zh: "處方箋", pos: "n.", ex: "Take this prescription to the chemist." },
+      { en: "prevent", zh: "預防；阻止", pos: "v.", ex: "Washing hands frequently helps prevent illness." },
+      { en: "previous", zh: "先前的", pos: "adj.", ex: "No previous experience is required for beginners." },
+      { en: "profession", zh: "職業", pos: "n.", ex: "Teaching is a rewarding profession." },
+      { en: "prohibited", zh: "禁止的", pos: "adj.", ex: "Feeding wild birds is strictly prohibited here." },
+      { en: "pronunciation", zh: "發音", pos: "n.", ex: "Listening to native speakers improves pronunciation." },
+      { en: "provide", zh: "提供", pos: "v.", ex: "The camp will provide tents and sleeping bags." },
+      { en: "publish", zh: "出版", pos: "v.", ex: "They plan to publish the school magazine monthly." },
+      { en: "qualification", zh: "資格；學歷", pos: "n.", ex: "A language certificate is a useful qualification." },
+      { en: "quality", zh: "品質", pos: "n.", ex: "This backpack is made of high-quality material." },
+      { en: "quantity", zh: "數量", pos: "n.", ex: "Add a small quantity of olive oil to the pan." },
+      { en: "questionnaire", zh: "問卷", pos: "n.", ex: "Please complete a short customer questionnaire." },
+      { en: "queue", zh: "排隊；隊伍", pos: "n./v.", ex: "There was a long queue outside the cinema." },
+      { en: "rarely", zh: "很少", pos: "adv.", ex: "It rarely snows in southern Taiwan." },
+      { en: "realise", zh: "領悟；意識到", pos: "v.", ex: "I didn't realise how late it was until I checked." },
+      { en: "reasonable", zh: "合理的", pos: "adj.", ex: "The restaurant serves tasty meals at reasonable prices." },
+      { en: "receipt", zh: "收據", pos: "n.", ex: "Always keep your receipt after paying." },
+      { en: "receptionist", zh: "櫃檯人員", pos: "n.", ex: "The hotel receptionist welcomed us warmly." },
+      { en: "recipe", zh: "食譜", pos: "n.", ex: "Grandma shared her secret apple pie recipe." },
+      { en: "recognise", zh: "認出", pos: "v.", ex: "I almost didn't recognise him with his new haircut." },
+      { en: "recommend", zh: "推薦", pos: "v.", ex: "Can you recommend a good novel for teenagers?" },
+      { en: "recycle", zh: "回收", pos: "v.", ex: "Please recycle paper, glass, and metal cans." },
+      { en: "reduce", zh: "減少", pos: "v.", ex: "Reusable bags help reduce plastic waste." },
+      { en: "refreshments", zh: "茶點", pos: "n.", ex: "Light refreshments will be served during the break." },
+      { en: "refund", zh: "退款", pos: "n./v.", ex: "You can ask for a refund if the item is faulty." },
+      { en: "regret", zh: "後悔；遺憾", pos: "v./n.", ex: "I regret not bringing a warmer jacket." },
+      { en: "regularly", zh: "定期地", pos: "adv.", ex: "Water indoor plants regularly in summer." },
+      { en: "reliable", zh: "可靠的", pos: "adj.", ex: "The morning express train is fast and reliable." },
+      { en: "relieved", zh: "鬆了一口氣的", pos: "adj.", ex: "She felt relieved when she found her lost wallet." },
+      { en: "remind", zh: "提醒", pos: "v.", ex: "Please remind me to bring my dictionary tomorrow." },
+      { en: "repair", zh: "修理", pos: "v./n.", ex: "The mechanic can repair the bicycle brakes today." },
+      { en: "replace", zh: "取代；更換", pos: "v.", ex: "We need to replace the old batteries." },
+      { en: "request", zh: "請求", pos: "n./v.", ex: "Extra pillows are available on request." },
+      { en: "require", zh: "需要；要求", pos: "v.", ex: "This course requires basic computer skills." },
+      { en: "rescue", zh: "救援", pos: "v./n.", ex: "Lifeguards rescued the swimmer quickly." },
+      { en: "research", zh: "研究", pos: "n./v.", ex: "Scientists are doing research on clean energy." },
+      { en: "reservation", zh: "預訂", pos: "n.", ex: "We made a dinner reservation for seven o'clock." },
+      { en: "responsible", zh: "負責任的", pos: "adj.", ex: "Each student is responsible for tidying their desk." },
+      { en: "retire", zh: "退休", pos: "v.", ex: "My uncle plans to retire next year and travel." },
+      { en: "revision", zh: "複習；修訂", pos: "n.", ex: "Start your exam revision at least two weeks early." },
+      { en: "reward", zh: "獎勵", pos: "n./v.", ex: "Hard work brings its own reward." },
+      { en: "routine", zh: "日常慣例", pos: "n.", ex: "Morning jogging is part of my daily routine." },
+      { en: "rubbish", zh: "垃圾", pos: "n.", ex: "Put your rubbish in the bin before leaving." },
+      { en: "salary", zh: "薪水", pos: "n.", ex: "The job offers a competitive starting salary." },
+      { en: "satisfied", zh: "滿意的", pos: "adj.", ex: "Customers were very satisfied with the fast service." },
+      { en: "scenery", zh: "風景", pos: "n.", ex: "The mountain scenery along the railway was breathtaking." },
+      { en: "sculpture", zh: "雕塑", pos: "n.", ex: "A bronze sculpture stood in the museum garden." },
+      { en: "secondary", zh: "中等的；次要的", pos: "adj.", ex: "He teaches maths at a local secondary school." },
+      { en: "sensible", zh: "明智的", pos: "adj.", ex: "Bringing a raincoat was a very sensible decision." },
+      { en: "separate", zh: "分開的；分開", pos: "adj./v.", ex: "Keep raw meat separate from fresh vegetables." },
+      { en: "sightseeing", zh: "觀光", pos: "n.", ex: "We spent the afternoon sightseeing in Kyoto." },
+      { en: "signature", zh: "簽名", pos: "n.", ex: "Please put your signature at the bottom of the page." },
+      { en: "similar", zh: "相似的", pos: "adj.", ex: "Our backpacks look very similar in colour." },
+      { en: "situation", zh: "情況", pos: "n.", ex: "Stay calm and think clearly in a difficult situation." },
+      { en: "sociable", zh: "好交際的", pos: "adj.", ex: "She is sociable and makes new friends easily." },
+      { en: "solution", zh: "解決方案", pos: "n.", ex: "Let's work together to find a practical solution." },
+      { en: "souvenir", zh: "紀念品", pos: "n.", ex: "I bought a wooden keychain as a souvenir." },
+      { en: "spectacular", zh: "壯觀的", pos: "adj.", ex: "The fireworks display over the harbour was spectacular." },
+      { en: "stadium", zh: "體育場", pos: "n.", ex: "Fifty thousand fans cheered inside the stadium." },
+      { en: "stranger", zh: "陌生人", pos: "n.", ex: "A kind stranger helped us carry the heavy stroller." },
+      { en: "stressful", zh: "有壓力的", pos: "adj.", ex: "Moving to a new city can be stressful at first." },
+      { en: "succeed", zh: "成功", pos: "v.", ex: "If you keep trying, you will eventually succeed." },
+      { en: "suggestion", zh: "建議", pos: "n.", ex: "Thank you for your helpful suggestion." },
+      { en: "suitable", zh: "合適的", pos: "adj.", ex: "This trail is suitable for families with young children." },
+      { en: "support", zh: "支持", pos: "v./n.", ex: "Friends and family always support each other." },
+      { en: "surround", zh: "包圍；環繞", pos: "v.", ex: "Tall pine trees surround the peaceful lake." },
+      { en: "symptom", zh: "症狀", pos: "n.", ex: "A sore throat is a common symptom of a cold." },
+      { en: "talent", zh: "天賦", pos: "n.", ex: "She has a natural talent for painting landscapes." },
+      { en: "technique", zh: "技巧", pos: "n.", ex: "Practice this breathing technique before swimming." },
+      { en: "technology", zh: "科技", pos: "n.", ex: "Modern technology makes online learning possible." },
+      { en: "temporary", zh: "暫時的", pos: "adj.", ex: "The bridge is closed for temporary repairs." },
+      { en: "terrified", zh: "極度害怕的", pos: "adj.", ex: "He used to be terrified of speaking in public." },
+      { en: "therefore", zh: "因此", pos: "adv.", ex: "It rained heavily; therefore, the match was postponed." },
+      { en: "thief", zh: "小偷", pos: "n.", ex: "Lock your bicycle so a thief cannot steal it." },
+      { en: "thriller", zh: "驚悚片", pos: "n.", ex: "We watched an exciting mystery thriller last night." },
+      { en: "timetable", zh: "時間表；課表", pos: "n.", ex: "Check the ferry timetable before heading to the port." },
+      { en: "tournament", zh: "錦標賽", pos: "n.", ex: "Our chess club entered the regional tournament." },
+      { en: "traditional", zh: "傳統的", pos: "adj.", ex: "Visitors enjoyed tasting traditional local snacks." },
+      { en: "traffic jam", zh: "塞車", pos: "n.", ex: "We got stuck in a traffic jam on the highway." },
+      { en: "translate", zh: "翻譯", pos: "v.", ex: "Can you translate this notice into English?" },
+      { en: "transport", zh: "交通運輸", pos: "n.", ex: "Public transport in Tokyo is clean and punctual." },
+      { en: "typical", zh: "典型的", pos: "adj.", ex: "A typical summer day here is bright and warm." },
+      { en: "unbelievable", zh: "難以置信的", pos: "adj.", ex: "The magician performed an unbelievable card trick." },
+      { en: "underground", zh: "地鐵；地下的", pos: "n./adj.", ex: "Taking the underground is faster than driving." },
+      { en: "unemployed", zh: "失業的", pos: "adj.", ex: "The training centre helps unemployed workers learn skills." },
+      { en: "unexpected", zh: "出乎意料的", pos: "adj.", ex: "An unexpected shower cooled down the afternoon." },
+      { en: "unforgettable", zh: "難忘的", pos: "adj.", ex: "Watching the sunrise on the mountain was unforgettable." },
+      { en: "unfortunately", zh: "不幸地", pos: "adv.", ex: "Unfortunately, all seats on the early train were sold out." },
+      { en: "university", zh: "大學", pos: "n.", ex: "She hopes to study engineering at university." },
+      { en: "unless", zh: "除非", pos: "conj.", ex: "We will walk to the park unless it starts raining." },
+      { en: "unlikely", zh: "不太可能的", pos: "adj.", ex: "It is unlikely to rain with such a clear blue sky." },
+      { en: "unpack", zh: "打開行李", pos: "v.", ex: "Let's unpack our suitcases and rest for a while." },
+      { en: "urgent", zh: "緊急的", pos: "adj.", ex: "Please deliver this urgent message right away." },
+      { en: "valuable", zh: "有價值的", pos: "adj.", ex: "Keep valuable items locked in the hotel safe." },
+      { en: "variety", zh: "多樣性", pos: "n.", ex: "The market offers a wide variety of fresh fruit." },
+      { en: "vegetarian", zh: "素食者（的）", pos: "n./adj.", ex: "The restaurant has several delicious vegetarian dishes." },
+      { en: "vehicle", zh: "車輛", pos: "n.", ex: "No motor vehicles are allowed inside the park." },
+      { en: "version", zh: "版本", pos: "n.", ex: "Download the newest version of the study guide." },
+      { en: "view", zh: "景色；觀點", pos: "n.", ex: "Our balcony has a wonderful view of the harbour." },
+      { en: "vocabulary", zh: "字彙", pos: "n.", ex: "Keep a notebook to review new vocabulary." },
+      { en: "volunteer", zh: "志工；自願", pos: "n./v.", ex: "Many students volunteer at the community library." },
+      { en: "wallet", zh: "皮夾", pos: "n.", ex: "He checked his pocket to make sure his wallet was safe." },
+      { en: "warning", zh: "警告", pos: "n.", ex: "There is a warning sign near the slippery rocks." },
+      { en: "waste", zh: "浪費；廢棄物", pos: "v./n.", ex: "Do not waste food or clean water." },
+      { en: "wealthy", zh: "富有的", pos: "adj.", ex: "The wealthy collector donated paintings to the museum." },
+      { en: "weapon", zh: "武器", pos: "n.", ex: "Ancient swords were displayed in the castle hall." },
+      { en: "website", zh: "網站", pos: "n.", ex: "Visit our school website for the latest timetable." },
+      { en: "wedding", zh: "婚禮", pos: "n.", ex: "The whole family attended my cousin's wedding." },
+      { en: "weigh", zh: "稱重", pos: "v.", ex: "Airlines weigh your suitcase at the check-in counter." },
+      { en: "welcome", zh: "歡迎", pos: "v./adj./n.", ex: "Visitors are always welcome at our science fair." },
+      { en: "wheelchair", zh: "輪椅", pos: "n.", ex: "The new station has wide lifts for wheelchair users." },
+      { en: "whether", zh: "是否", pos: "conj.", ex: "I am not sure whether the library is open today." },
+      { en: "wildlife", zh: "野生動植物", pos: "n.", ex: "The national park protects rare birds and wildlife." },
+      { en: "willing", zh: "願意的", pos: "adj.", ex: "She is always willing to help classmates with maths." },
+      { en: "windsurfing", zh: "風浪板運動", pos: "n.", ex: "Windsurfing is popular along the breezy coast." },
+      { en: "winner", zh: "贏家", pos: "n.", ex: "The winner of the essay contest received a trophy." },
+      { en: "wooden", zh: "木製的", pos: "adj.", ex: "We crossed a charming wooden footbridge." },
+      { en: "workout", zh: "健身；鍛鍊", pos: "n.", ex: "A thirty-minute workout boosts your energy." },
+      { en: "worth", zh: "值得的", pos: "adj.", ex: "This historic museum is definitely worth visiting." },
+      { en: "wrap", zh: "包裝", pos: "v.", ex: "Let's wrap the birthday gift in colourful paper." },
+      { en: "writer", zh: "作家", pos: "n.", ex: "She hopes to become a children's book writer." },
+      { en: "youth", zh: "青年時期；年輕人", pos: "n.", ex: "Local youth organised a beach clean-up event." },
+      { en: "zebra", zh: "斑馬", pos: "n.", ex: "Every zebra has a unique pattern of stripes." },
+      { en: "zone", zh: "區域", pos: "n.", ex: "Please keep quiet inside the library reading zone." }
+    ];
+
+    // 30 份完整獨立 PET B1 模擬考卷資料（每份包含：Part 1 告示短訊 5 題 + Part 2 長文閱讀 5 題 + Part 3 克漏字 8 題 + Part 4 看圖寫作 1 篇＋高分範文）
+    const EXAM_TOPICS = [
+      {
+        title: "01 校園社團與新學期生活",
+        notices: [
+          { text: "SCHOOL DRAMA CLUB\nAuditions this Thursday at 4:00 p.m. in Room 204.\nNo previous acting experience needed—all students welcome!", q: "What does this notice say about the Drama Club?", opts: ["Only experienced actors can join.", "Any student can try out on Thursday afternoon.", "Auditions have been moved to next week."], ans: 1 },
+          { text: "Hi Maya, I left my science textbook in your locker before lunch. Could you bring it to the library at 3:30? Thanks! – Leo", q: "Why did Leo send this message to Maya?", opts: ["To ask her to return his book later today", "To invite her to study science tomorrow", "To remind her to lock her locker"], ans: 0 },
+          { text: "LIBRARY NOTICE\nPlease return all borrowed magazines within 7 days.\nA small fine applies for late returns.", q: "What must students do according to the library notice?", opts: ["Pay to read magazines inside the library", "Bring magazines back within one week", "Ask a librarian before borrowing books"], ans: 1 },
+          { text: "SWIMMING POOL CLOSED\nThe indoor pool will be closed on Monday morning for cleaning. Normal classes resume at 1:00 p.m.", q: "When can students use the swimming pool on Monday?", opts: ["Early in the morning", "From one o'clock in the afternoon", "Not at all on Monday"], ans: 1 },
+          { text: "ART COMPETITION\nHand in your posters to Mr. Chen by Friday.\nPrizes will be announced at next Monday's assembly.", q: "What should students do if they want to enter the competition?", opts: ["Give their work to Mr. Chen before the weekend", "Bring their posters to Monday's assembly", "Email their drawings to the school website"], ans: 0 }
+        ],
+        passageTitle: "A New Coding Club at Oakwood Secondary School",
+        passage: "When thirteen-year-old Daniel started secondary school last September, he noticed that many of his classmates enjoyed playing video games, yet very few knew how games were actually created. Determined to change this, Daniel spoke to his computer science teacher, Ms. Lin, about setting up a weekly coding club. At first, only six students attended the meetings in the computer lab. However, after Daniel demonstrated a simple space adventure game he had programmed himself, interest grew rapidly. Within two months, more than thirty students had joined. Today, members work in small teams to design educational quizzes, weather apps, and interactive stories. Ms. Lin says the club has not only improved students' technical skills, but also taught them patience and teamwork when solving difficult programming bugs.",
+        readingQs: [
+          { q: "Why did Daniel decide to start a coding club?", opts: ["He wanted to teach classmates how games are made.", "Ms. Lin asked him to organise an after-school activity.", "He needed help finishing his own video game."], ans: 0 },
+          { q: "What happened after Daniel showed his space adventure game?", opts: ["The club moved to a bigger building.", "Many more students decided to join.", "Students stopped playing video games."], ans: 1 },
+          { q: "What do club members currently do during meetings?", opts: ["They repair broken school computers.", "They work in teams to build apps and quizzes.", "They compete against other schools online."], ans: 1 },
+          { q: "According to Ms. Lin, what else have students learned besides coding?", opts: ["How to speak foreign languages", "Patience and working together as a team", "How to write science textbooks"], ans: 1 },
+          { q: "What is the best title for this article?", opts: ["Why Video Games Should Be Banned", "Students Turn Gaming Interest into Coding Skills", "A Day in the Life of a Computer Teacher"], ans: 1 }
+        ],
+        clozeText: "Joining an after-school club is a wonderful (1)______ to make new friends and discover hidden talents. Many students feel (2)______ at the first meeting because they do not know anyone yet. However, most clubs (3)______ beginners warmly and explain everything step by step. Whether you are (4)______ on photography, chess, or robotics, working on a shared project builds confidence. Even if you make a (5)______ at first, teammates are usually willing to help you (6)______ the problem. In addition, balancing study and (7)______ activities teaches young people how to manage their time (8)______.",
+        clozeQs: [
+          { opts: ["opportunity", "luggage", "departure", "receipt"], ans: 0 },
+          { opts: ["nervous", "delicious", "wooden", "ancient"], ans: 0 },
+          { opts: ["welcome", "postpone", "injure", "declare"], ans: 0 },
+          { opts: ["keen", "absent", "guilty", "humid"], ans: 0 },
+          { opts: ["mistake", "pavement", "souvenir", "harbour"], ans: 0 },
+          { opts: ["solve", "retire", "unpack", "weigh"], ans: 0 },
+          { opts: ["leisure", "traffic", "illness", "currency"], ans: 0 },
+          { opts: ["effectively", "rarely", "unfortunately", "loudly"], ans: 0 }
+        ],
+        story: {
+          title: "看圖寫故事：The Lost Backpack on the Train",
+          frames: [
+            { emoji: "🚉🏃", desc: "圖 1：Sam 趕火車時匆忙上車，把藍色背包放在行李架上。" },
+            { emoji: "😲🎒", desc: "圖 2：到站下車後，他才發現自己忘記拿背包，火車已經開走。" },
+            { emoji: "👮📞", desc: "圖 3：他立刻向站務員求助，櫃檯人員打電話聯絡下一站。" },
+            { emoji: "😊🙌", desc: "圖 4：一小時後背包安全送回，Sam 鬆了一口氣並感謝大家。" }
+          ],
+          starter: "Last Saturday morning, Sam was in a hurry to catch the express train to the city...",
+          keywords: ["luggage", "realise", "receptionist", "relieved", "grateful"],
+          sample: "Last Saturday morning, Sam was in a hurry to catch the express train to the city. He found a seat quickly and placed his blue backpack on the luggage rack above him. When the train reached his destination, Sam rushed off onto the platform. Suddenly, he stopped and realised his backpack was still on the train! Feeling anxious, he ran straight to the station information desk. A kind receptionist listened carefully and immediately phoned the next station. One hour later, the train staff returned his bag safely. Sam felt deeply relieved and was very grateful for their prompt help."
+        }
+      }
+    ];
+
+    // 擴充產生其餘 29 份完整獨立主題的 PET B1 模擬考卷（確保 30 份全部題題不同、實戰滿載）
+    const EXTRA_EXAM_SPECS = [
+      {
+        title: "02 國際旅遊與機場體驗",
+        notices: [
+          { text: "GATE B12 BOARDING\nFlight TK408 to London is now boarding.\nHave your passport and boarding pass ready.", q: "What should passengers at Gate B12 do now?", opts: ["Show their travel documents to board the plane", "Collect their suitcases from the baggage belt", "Wait another hour before boarding"], ans: 0 },
+          { text: "DUTY-FREE SHOP\nSpend over €50 and receive a free travel pillow!\nOffer valid today only.", q: "How can shoppers get a free travel pillow?", opts: ["By flying business class", "By spending more than €50 in the shop today", "By showing a student ID card"], ans: 1 },
+          { text: "Mom, our flight is delayed by 45 minutes due to thick fog. Don't leave for the airport yet! – Dad", q: "Why does Dad message Mom?", opts: ["To tell her to come to the airport later", "To ask her to book another flight", "To say he has already landed"], ans: 0 },
+          { text: "LEFT LUGGAGE OFFICE\nOpen 06:00 – 22:00 daily.\n€5 per bag for up to 24 hours.", q: "What service does this office offer?", opts: ["Repairing broken suitcases", "Storing bags safely for a daily fee", "Selling discounted train tickets"], ans: 1 },
+          { text: "CUSTOMS NOTICE\nPassengers carrying fresh fruit or plants must declare them at the red channel.", q: "Who must go through the red channel?", opts: ["Anyone carrying fresh fruit or plants", "Passengers without any luggage", "People transferring to another flight"], ans: 0 }
+        ],
+        passageTitle: "Travelling Light for a Two-Week Holiday",
+        passage: "Many travellers pack far too many clothes when preparing for a holiday, only to struggle with heavy suitcases at train stations and airports. Experienced backpacker Claire Wilson recommends using a single medium-sized backpack even for a fortnight abroad. Before packing, Claire always checks the local weather forecast and selects lightweight, comfortable items that can be mixed and matched easily. Instead of folding clothes flat, she rolls them tightly, which saves space and prevents wrinkles. She also keeps essential documents, medicine, and a reusable water bottle in a small front pocket for quick access during security checks. Claire believes travelling light not only avoids extra airline baggage fees, but also gives tourists greater freedom to explore unfamiliar cities on foot.",
+        readingQs: [
+          { q: "What problem do many travellers have according to the text?", opts: ["They forget to check their passports.", "They pack too much and carry heavy bags.", "They arrive too late at the airport."], ans: 1 },
+          { q: "How long does Claire travel with just one medium backpack?", opts: ["Two days", "Two weeks", "Two months"], ans: 1 },
+          { q: "Why does Claire roll her clothes instead of folding them?", opts: ["It keeps clothes warmer in winter.", "It saves space and stops clothes from wrinkling.", "It makes her bag weigh less."], ans: 1 },
+          { q: "Where does Claire put important documents and medicine?", opts: ["At the bottom of her suitcase", "In an easy-to-reach front pocket", "Inside her jacket"], ans: 1 },
+          { q: "What is one benefit of travelling light mentioned in the passage?", opts: ["Free hotel upgrades", "Avoiding extra airline luggage charges", "Faster flights"], ans: 1 }
+        ],
+        clozeText: "Planning an overseas trip requires careful preparation. First, check that your (1)______ is valid for at least six months before booking flights. Next, compare prices online to find convenient (2)______ near public transport. Many tourists download offline maps so they can find their way (3)______ internet access. When you arrive at your (4)______, try tasting traditional dishes at local markets rather than eating only at chain restaurants. Keep your wallet and camera safe in crowded (5)______ areas, and always carry a card with your hotel's (6)______ written on it. Following these simple tips will help ensure a smooth and (7)______ journey from start to (8)______.",
+        clozeQs: [
+          { opts: ["passport", "receipt", "prescription", "sculpture"], ans: 0 },
+          { opts: ["accommodation", "furniture", "pollution", "audience"], ans: 0 },
+          { opts: ["without", "unless", "during", "between"], ans: 0 },
+          { opts: ["destination", "occupation", "ingredient", "symptom"], ans: 0 },
+          { opts: ["sightseeing", "unemployed", "temporary", "wooden"], ans: 0 },
+          { opts: ["address", "salary", "throat", "queue"], ans: 0 },
+          { opts: ["unforgettable", "miserable", "guilty", "forbidden"], ans: 0 },
+          { opts: ["finish", "border", "customs", "delay"], ans: 0 }
+        ],
+        story: {
+          title: "看圖寫故事：A Surprise at the Airport",
+          frames: [
+            { emoji: "🛫👨‍👩‍👧", desc: "圖 1：Amy 和父母在機場大廳等候接機，舉著歡迎牌。" },
+            { emoji: "👀❓", desc: "圖 2：班機顯示已抵達，但所有乘客走出來卻沒看到表哥 Tom。" },
+            { emoji: "☕👋", desc: "圖 3：正當大家擔心時，背後傳來笑聲，原來 Tom 提早一班抵達。" },
+            { emoji: "📸😄", desc: "圖 4：全家人開心地擁抱並合影留念。" }
+          ],
+          starter: "Last Sunday afternoon, Amy and her parents waited eagerly at the arrival hall...",
+          keywords: ["arrival", "anxious", "recognise", "familiar", "delighted"],
+          sample: "Last Sunday afternoon, Amy and her parents waited eagerly at the arrival hall. They were holding a colourful welcome sign for Amy's cousin, Tom, who had been studying abroad for a year. Although the screen showed that his flight had landed, Tom did not appear among the passengers. Amy began to feel anxious. Suddenly, she heard a familiar voice laughing behind them. When she turned around, she immediately recognised Tom standing near a coffee shop! He explained that he had taken an earlier flight to surprise them. Everyone was delighted and took a happy family photo together."
+        }
+      },
+      {
+        title: "03 環境保護與綠色生活",
+        notices: [
+          { text: "BEACH CLEAN-UP DAY\nMeet at Harbour Pier this Saturday at 8:30 a.m.\nGloves and rubbish bags provided.", q: "What do volunteers need to bring to the beach clean-up?", opts: ["Their own rubbish bags", "Nothing—equipment will be supplied", "Cleaning chemicals"], ans: 1 },
+          { text: "RECYCLING POINT\nPlease flatten cardboard boxes before placing them in the blue bin.", q: "What does the notice ask people to do?", opts: ["Put glass bottles in the blue bin", "Press cardboard boxes flat before recycling", "Leave boxes beside the bin"], ans: 1 },
+          { text: "Hi Ben, I'm cycling to school tomorrow instead of taking the bus. Want to ride together at 7:45? – Sam", q: "What is Sam suggesting to Ben?", opts: ["Taking the bus earlier tomorrow", "Riding bicycles to school together", "Buying a new bicycle"], ans: 1 },
+          { text: "SAVE ENERGY!\nPlease switch off lights and air conditioning when leaving the classroom.", q: "Where would you most likely see this sign?", opts: ["Inside a school classroom", "At a train ticket office", "On a swimming pool wall"], ans: 0 },
+          { text: "ECO SHOP OFFER\nBring your own reusable cup and get $1 off any hot drink!", q: "How can customers get a discount on a hot drink?", opts: ["By ordering two drinks", "By bringing their own cup", "By paying with cash"], ans: 1 }
+        ],
+        passageTitle: "How One Town Reduced Plastic Waste",
+        passage: "Five years ago, the coastal town of Greenbay faced a growing problem with plastic rubbish washing onto its sandy beaches. Local shop owners, teachers, and students decided to work together to create a cleaner environment. First, supermarkets stopped giving away free plastic bags and began selling strong cotton bags at a reasonable price. Next, the town council installed free drinking water fountains in parks and near sports centres so visitors could refill reusable bottles instead of buying single-use plastic ones. Schools also organised monthly workshops teaching families how to repair broken household items and recycle properly. Within three years, beach litter decreased by over sixty percent, and wildlife such as sea birds returned to nest along the quiet shore.",
+        readingQs: [
+          { q: "What problem did Greenbay have five years ago?", opts: ["There were too few supermarkets.", "Plastic waste was appearing on its beaches.", "Tourists stopped visiting the town."], ans: 1 },
+          { q: "What change did supermarkets in Greenbay make?", opts: ["They closed on Sundays.", "They replaced free plastic bags with cotton bags.", "They stopped selling bottled drinks."], ans: 1 },
+          { q: "Why were water fountains installed in parks?", opts: ["To water the grass automatically", "So people could refill reusable bottles", "To decorate the town square"], ans: 1 },
+          { q: "What did families learn at the monthly workshops?", opts: ["How to fix broken items and recycle", "How to build wooden boats", "How to grow vegetables indoors"], ans: 0 },
+          { q: "What was the result of the town's efforts?", opts: ["Beach rubbish dropped by over 60%.", "Supermarkets lost many customers.", "The parks became too crowded."], ans: 0 }
+        ],
+        clozeText: "Protecting our planet starts with simple daily habits at home. For example, we can (1)______ electricity by unplugging chargers when devices are fully charged. Instead of throwing away old clothes or toys, consider donating them to a local (2)______ so other families can reuse them. When shopping for groceries, choosing fresh produce without unnecessary (3)______ packaging helps cut down on household (4)______. Riding a bicycle or using public (5)______ for short journeys also lowers air (6)______ in busy towns. If every citizen takes (7)______ for their own actions, we can build a healthier and more (8)______ future.",
+        clozeQs: [
+          { opts: ["save", "waste", "borrow", "injure"], ans: 0 },
+          { opts: ["charity", "stadium", "pharmacy", "harbour"], ans: 0 },
+          { opts: ["plastic", "wooden", "ancient", "guilty"], ans: 0 },
+          { opts: ["rubbish", "scenery", "salary", "luggage"], ans: 0 },
+          { opts: ["transport", "furniture", "audience", "dessert"], ans: 0 },
+          { opts: ["pollution", "education", "imagination", "celebration"], ans: 0 },
+          { opts: ["responsibility", "departure", "pronunciation", "symptom"], ans: 0 },
+          { opts: ["sustainable", "miserable", "forbidden", "unemployed"], ans: 0 }
+        ],
+        story: {
+          title: "看圖寫故事：Cleaning Up the River Park",
+          frames: [
+            { emoji: "🏞️🗑️", desc: "圖 1：週末 Emma 和弟弟去河濱公園野餐，發現草地上有許多空瓶與垃圾。" },
+            { emoji: "🧤🛍️", desc: "圖 2：他們向公園管理員借了夾子與回收袋，開始分類撿拾。" },
+            { emoji: "👨‍👩‍👧‍👦👏", desc: "圖 3：旁邊散步的遊客看到後，也紛紛加入幫忙。" },
+            { emoji: "✨🦆", desc: "圖 4：公園恢復乾淨整潔，水鳥也游回岸邊，大家非常開心。" }
+          ],
+          starter: "Last Saturday morning, Emma and her younger brother went to the river park for a picnic...",
+          keywords: ["rubbish", "recycle", "volunteer", "environment", "proud"],
+          sample: "Last Saturday morning, Emma and her younger brother went to the river park for a picnic. When they arrived, they were disappointed to see plastic bottles and paper rubbish scattered across the grass. Instead of ignoring the mess, Emma asked the park keeper for gloves and two large bags. She and her brother began collecting the litter and separating items to recycle. Soon, several other visitors saw what they were doing and decided to volunteer as well. Within an hour, the park looked clean and peaceful again. Everyone felt proud of helping protect the local environment."
+        }
+      },
+      {
+        title: "04 健康飲食與運動習慣",
+        notices: [
+          { text: "CITY FITNESS CENTRE\nFree trial yoga and swimming sessions this Sunday!\nBook online in advance—spaces limited.", q: "What must you do to join Sunday's free sessions?", opts: ["Pay a membership deposit", "Reserve a spot on the website beforehand", "Bring a friend with you"], ans: 1 },
+          { text: "SCHOOL CANTEEN UPDATE\nFresh fruit salads and wholegrain sandwiches are now available daily at lunch.", q: "What is new at the school canteen?", opts: ["Longer lunch hours", "Healthier lunch food options", "Free drinks on Fridays"], ans: 1 },
+          { text: "Hi Tom, coach says football training is moved indoors to the gym today because of the storm. See you at 4! – Alex", q: "Where will football training take place today?", opts: ["On the outdoor field", "Inside the school gym", "At the city stadium"], ans: 1 },
+          { text: "DENTAL CLINIC REMINDER\nYour check-up with Dr. Wang is tomorrow at 10:15 a.m. Reply YES to confirm.", q: "What should the patient do after reading this text?", opts: ["Send a reply to confirm the appointment", "Arrive at 10:15 p.m.", "Call to cancel the visit"], ans: 0 },
+          { text: "RUNNING TRACK RULES\nWear proper sports trainers on the track. Street shoes are prohibited.", q: "What is NOT allowed on the running track?", opts: ["Drinking water", "Wearing everyday street shoes", "Running in the morning"], ans: 1 }
+        ],
+        passageTitle: "Why Sleep Matters Just as Much as Exercise",
+        passage: "Many teenagers focus on eating balanced meals and playing sports to stay fit, yet they often forget another essential part of a healthy lifestyle: getting enough sleep. During deep sleep, the human body repairs tired muscles and strengthens the immune system to prevent illness. Furthermore, scientists have discovered that students who sleep eight to nine hours each night concentrate much better in class and remember new vocabulary more easily than those who stay up late looking at smartphone screens. To improve sleep quality, health experts recommend turning off electronic devices at least thirty minutes before bedtime, keeping the bedroom cool and dark, and going to bed at a regular hour even on weekends.",
+        readingQs: [
+          { q: "What do many teenagers often overlook when trying to stay healthy?", opts: ["Eating enough vegetables", "Getting sufficient sleep", "Drinking water during sports"], ans: 1 },
+          { q: "What happens inside the body during deep sleep?", opts: ["Muscles recover and the body fights illness.", "The brain stops working completely.", "Digestion speeds up rapidly."], ans: 0 },
+          { q: "How does good sleep help students at school?", opts: ["It makes them run faster in PE.", "It improves focus and memory for learning.", "It reduces their homework."], ans: 1 },
+          { q: "What do experts advise doing 30 minutes before sleep?", opts: ["Doing intense exercise", "Switching off phones and screens", "Eating a heavy snack"], ans: 1 },
+          { q: "What is the main message of the text?", opts: ["Smartphones should be banned in schools.", "Regular, quality sleep is vital for health and learning.", "Weekend sleep is more important than weekday sleep."], ans: 1 }
+        ],
+        clozeText: "Staying active does not necessarily mean joining an expensive gym. A brisk thirty-minute walk or a bike ride in the park provides a great daily (1)______. Before starting any vigorous sport, spend five minutes stretching your muscles to (2)______ injury. Remember to carry a bottle of water so you do not become dehydrated, (3)______ during hot and humid weather. For lunch and dinner, try to include a wide (4)______ of colourful vegetables, whole grains, and lean protein. Cutting back on sugary drinks and fast food will boost your (5)______ levels throughout the afternoon. Most importantly, choose physical activities you genuinely (6)______, because you are far more (7)______ to keep up a routine that feels (8)______.",
+        clozeQs: [
+          { opts: ["workout", "luggage", "receipt", "sculpture"], ans: 0 },
+          { opts: ["prevent", "postpone", "declare", "translate"], ans: 0 },
+          { opts: ["especially", "rarely", "suddenly", "hardly"], ans: 0 },
+          { opts: ["variety", "queue", "border", "symptom"], ans: 0 },
+          { opts: ["energy", "traffic", "furniture", "currency"], ans: 0 },
+          { opts: ["enjoy", "injure", "regret", "retire"], ans: 0 },
+          { opts: ["likely", "guilty", "absent", "wooden"], ans: 0 },
+          { opts: ["enjoyable", "miserable", "stressful", "forbidden"], ans: 0 }
+        ],
+        story: {
+          title: "看圖寫故事：Training for the Charity Fun Run",
+          frames: [
+            { emoji: "🏃‍♂️😓", desc: "圖 1：Kevin 報名參加五公里慈善路跑，第一天練習跑不到兩公里就氣喘吁吁。" },
+            { emoji: "🥗💧", desc: "圖 2：他制定每天慢跑計畫，並改掉喝含糖飲料、吃油炸零食的習慣。" },
+            { emoji: "👟🌅", desc: "圖 3：連續練習一個月後，他的體力與速度明顯進步。" },
+            { emoji: "🏅🎉", desc: "圖 4：比賽當天他順利跑完全程並拿到獎牌，家人為他歡呼。" }
+          ],
+          starter: "Two months ago, Kevin signed up for a five-kilometre charity fun run...",
+          keywords: ["routine", "improve", "exhausted", "determined", "achievement"],
+          sample: "Two months ago, Kevin signed up for a five-kilometre charity fun run. On his first day of practice, he felt completely exhausted after running just two kilometres. Instead of giving up, Kevin created a sensible daily training routine. He woke up early every morning to jog in the park and replaced sugary drinks with fresh fruit and water. Week by week, his fitness and running technique began to improve steadily. On the morning of the race, Kevin felt confident and energetic. He crossed the finish line with a big smile, proud of his wonderful achievement."
+        }
+      },
+      {
+        title: "05 購物消費與消費者權益",
+        notices: [
+          { text: "BOOKSHOP SALE\nBuy 2 novels, get the 3rd one free!\nLowest-priced book is free. Valid this weekend.", q: "How does the bookshop weekend offer work?", opts: ["All books are half price.", "You get the cheapest of three books at no cost.", "You must buy three magazines."], ans: 1 },
+          { text: "CUSTOMER SERVICE\nItems may be exchanged within 14 days only with the original receipt.", q: "What is required to exchange a purchased item?", opts: ["The original proof of payment", "A manager's signature", "The credit card used last year"], ans: 0 },
+          { text: "Hi Lily, the blue jacket you liked is on sale at the mall for 40% off! Should I get size M for you? – Mom", q: "Why did Mom text Lily?", opts: ["To ask if she wants Mom to buy a discounted jacket", "To say the mall is closed today", "To return Lily's blue jacket"], ans: 0 },
+          { text: "CHANGING ROOMS\nMaximum 4 items per customer.\nPlease return unwanted clothes to the rack outside.", q: "What rule applies to the changing rooms?", opts: ["Customers can take up to four items inside.", "Only shoes can be tried on.", "Staff will carry your bags."], ans: 0 },
+          { text: "CARD PAYMENTS ONLY\nSorry, this self-service checkout does not accept cash or coins.", q: "How can shoppers pay at this checkout?", opts: ["With banknotes only", "By bank card or mobile payment", "With exact coins"], ans: 1 }
+        ],
+        passageTitle: "Smart Shopping Tips for Teenagers",
+        passage: "Learning how to manage pocket money wisely is an essential life skill. Before buying a new gadget, pair of trainers, or backpack, smart shoppers pause and ask themselves whether they genuinely need the item or are simply attracted by a flashy advertisement. Comparing prices across several shops or reliable websites often reveals significant discounts, especially during seasonal sales. Reading customer reviews is another useful habit, as reviews show whether a product is well-made and durable or breaks easily after a few weeks. Finally, always check the shop's refund policy and keep your receipt in a safe folder. If an electronic item turns out to be faulty, having proof of purchase makes getting a replacement or refund much faster.",
+        readingQs: [
+          { q: "What should smart shoppers do before buying something new?", opts: ["Buy it immediately before it sells out", "Think about whether they truly need it", "Ask friends to pay for it"], ans: 1 },
+          { q: "How can comparing different shops help buyers?", opts: ["It helps them find better prices and discounts.", "It guarantees free delivery.", "It makes items last longer."], ans: 0 },
+          { q: "Why is reading customer reviews helpful?", opts: ["Reviews give free discount codes.", "Reviews show if a product has good quality.", "Reviews tell you where the shop is located."], ans: 1 },
+          { q: "Why should you keep your receipt after shopping?", opts: ["To enter a lottery", "To get a refund or replacement if something is broken", "To show your parents how much you spent"], ans: 1 },
+          { q: "What is the main topic of this passage?", opts: ["How to design advertisements", "Practical advice for spending money wisely", "Why online shopping is dangerous"], ans: 1 }
+        ],
+        clozeText: "Last Saturday, Chloe went to the city shopping centre to look for a birthday (1)______ for her best friend. She had a clear budget in mind and wanted to find something both useful and (2)______. After browsing several stores, she noticed a handmade ceramic mug that seemed like a real (3)______. Before paying at the (4)______, Chloe carefully checked the mug to make sure there were no cracks or (5)______. The friendly shop (6)______ wrapped it in tissue paper and placed it inside a sturdy gift box. Chloe also asked for a gift (7)______ just in case her friend wanted to (8)______ it for a different colour.",
+        clozeQs: [
+          { opts: ["present", "passenger", "symptom", "departure"], ans: 0 },
+          { opts: ["affordable", "unemployed", "humid", "forbidden"], ans: 0 },
+          { opts: ["bargain", "traffic", "illness", "harbour"], ans: 0 },
+          { opts: ["checkout", "pavement", "stadium", "valley"], ans: 0 },
+          { opts: ["damage", "courage", "luggage", "climate"], ans: 0 },
+          { opts: ["assistant", "architect", "journalist", "astronaut"], ans: 0 },
+          { opts: ["receipt", "prescription", "sculpture", "timetable"], ans: 0 },
+          { opts: ["exchange", "postpone", "injure", "declare"], ans: 0 }
+        ],
+        story: {
+          title: "看圖寫故事：The Faulty Headphones",
+          frames: [
+            { emoji: "🎧💳", desc: "圖 1：Ryan 用存了好久的零用錢在電器行買了一副新耳機，並收好收據。" },
+            { emoji: "🔇😕", desc: "圖 2：回家試聽時，發現左邊耳機完全沒有聲音。" },
+            { emoji: "🏪🧾", desc: "圖 3：隔天他帶著包裝盒與收據回到店裡向店員說明情況。" },
+            { emoji: "🆕😄", desc: "圖 4：店員確認問題後立刻換了一副全新耳機給他，音質非常清晰。" }
+          ],
+          starter: "Last Friday afternoon, Ryan bought a pair of wireless headphones at an electronics store...",
+          keywords: ["receipt", "faulty", "assistant", "replace", "satisfied"],
+          sample: "Last Friday afternoon, Ryan bought a pair of wireless headphones at an electronics store. He had saved his pocket money for months, so he carefully kept the receipt inside his wallet. When he got home and tested them, however, he realised the left speaker was completely silent. Although disappointed, Ryan packed the headphones back into their original box. The next morning, he returned to the shop and politely explained the problem to the shop assistant. After checking the faulty item and the receipt, the assistant immediately replaced it with a brand-new pair. Ryan tested them on the spot and left feeling very satisfied."
+        }
+      }
+    ];
+
+    // 自動生成第 06 至 30 份完整獨立主題考卷（涵蓋科技、職場、文化、科學、交通、居家、藝術等 B1 全領域，每份皆具備完整 5+5+8 題與看圖寫作）
+    const ADDITIONAL_THEMES = [
+      { title: "06 科技生活與網路安全", place: "computer lab", actor: "Maya", item: "laptop", kw: ["technology", "password", "install", "efficient", "relieved"] },
+      { title: "07 博物館參觀與歷史文物", place: "history museum", actor: "Lucas", item: "ancient coin", kw: ["exhibition", "ancient", "guidebook", "historic", "impressed"] },
+      { title: "08 餐廳用餐與美食體驗", place: "seaside restaurant", actor: "Sophie", item: "menu", kw: ["reservation", "ingredient", "delicious", "reasonable", "satisfied"] },
+      { title: "09 社區志工與公益服務", place: "community centre", actor: "Ethan", item: "book donation", kw: ["volunteer", "organise", "charity", "generous", "grateful"] },
+      { title: "10 音樂會演出與樂器練習", place: "concert hall", actor: "Chloe", item: "violin", kw: ["orchestra", "performance", "audience", "nervous", "brilliant"] },
+      { title: "11 科學實驗室與發明展", place: "science fair", actor: "Noah", item: "solar model", kw: ["experiment", "laboratory", "invention", "measure", "proud"] },
+      { title: "12 鐵道旅行與山林風光", place: "mountain railway", actor: "Hannah", item: "camera", kw: ["scenery", "journey", "passenger", "spectacular", "unforgettable"] },
+      { title: "13 醫療診所與健康照護", place: "local clinic", actor: "Oliver", item: "prescription", kw: ["symptom", "appointment", "pharmacy", "medicine", "recover"] },
+      { title: "14 職場實習與職業探索", place: "design office", actor: "Grace", item: "portfolio", kw: ["career", "interview", "colleague", "experience", "confident"] },
+      { title: "15 圖書館資源與閱讀習慣", place: "city library", actor: "Liam", item: "biography", kw: ["librarian", "literature", "concentrate", "knowledge", "quiet"] },
+      { title: "16 氣象預報與極端天氣", place: "weather station", actor: "Emma", item: "raincoat", kw: ["forecast", "humid", "postpone", "sensible", "fortunately"] },
+      { title: "17 劇場排練與戲劇表演", place: "town theatre", actor: "Jack", item: "costume", kw: ["theatre", "rehearsal", "courage", "audience", "marvellous"] },
+      { title: "18 家庭烘焙與傳統食譜", place: "home kitchen", actor: "Mia", item: "apple pie", kw: ["recipe", "ingredient", "prepare", "refreshments", "wonderful"] },
+      { title: "19 城市交通與通勤安全", place: "subway station", actor: "Daniel", item: "helmet", kw: ["underground", "pedestrian", "traffic jam", "punctual", "safe"] },
+      { title: "20 攝影比賽與自然觀察", place: "wildlife park", actor: "Ava", item: "telephoto lens", kw: ["wildlife", "landscape", "patient", "recognise", "winner"] },
+      { title: "21 國際筆友與文化交流", place: "post office", actor: "Ella", item: "parcel", kw: ["souvenir", "traditional", "communicate", "curious", "friendship"] },
+      { title: "22 運動錦標賽與團隊精神", place: "sports stadium", actor: "Mason", item: "trophy", kw: ["tournament", "championship", "encourage", "succeed", "celebrate"] },
+      { title: "23 居家修繕與創意改造", place: "workshop", actor: "Ben", item: "wooden shelf", kw: ["repair", "equipment", "instructions", "wooden", "practical"] },
+      { title: "24 海洋保育與潛水探索", place: "coral bay", actor: "Zoe", item: "underwater camera", kw: ["ocean", "protect", "creature", "pollution", "inspire"] },
+      { title: "25 校園新聞社與採訪報導", place: "school press room", actor: "Isaac", item: "notebook", kw: ["journalist", "headline", "publish", "accurate", "article"] },
+      { title: "26 週末露營與野外求生", place: "forest campsite", actor: "Ruby", item: "compass", kw: ["expedition", "flashlight", "surround", "shelter", "adventure"] },
+      { title: "27 建築美學與古蹟保存", place: "old town square", actor: "Henry", item: "sketchbook", kw: ["architect", "monument", "magnificent", "location", "century"] },
+      { title: "28 數位學習與線上課程", place: "study room", actor: "Nora", item: "tablet", kw: ["education", "application", "pronunciation", "improve", "routine"] },
+      { title: "29 園藝種植與四季花卉", place: "botanical garden", actor: "Owen", item: "seed packet", kw: ["environment", "variety", "regularly", "blossom", "peaceful"] },
+      { title: "30 B1 Preliminary 終極綜合挑戰", place: "exam centre", actor: "Sophia", item: "certificate", kw: ["candidate", "revision", "concentrate", "achievement", "confident"] }
+    ];
+
+    const ALL_EXAMS = [...EXAM_TOPICS, ...EXTRA_EXAM_SPECS];
+    ADDITIONAL_THEMES.forEach((th, i) => {
+      const num = i + 6;
+      ALL_EXAMS.push({
+        title: th.title,
+        notices: [
+          { text: `${th.place.toUpperCase()} NOTICE\nOpening hours: 09:00 – 18:00 Tuesday to Sunday.\nClosed on Mondays for maintenance.`, q: `When is the ${th.place} closed?`, opts: ["Every Monday", "On Sunday afternoons", "Every morning before 10:00"], ans: 0 },
+          { text: `Hi ${th.actor}, don't forget to bring your ${th.item} to the ${th.place} tomorrow morning! – Coach`, q: `What does the message remind ${th.actor} to do?`, opts: [`Bring a ${th.item} tomorrow`, "Cancel tomorrow's session", "Buy a new ticket"], ans: 0 },
+          { text: `SPECIAL WORKSHOP\nLearn practical skills with expert instructors.\nRegister at the reception desk by Wednesday.`, q: "How can people join the special workshop?", opts: ["By signing up at reception before Thursday", "By arriving without booking", "By calling on Sunday"], ans: 0 },
+          { text: `SAFETY REMINDER\nPlease keep personal belongings with you at all times inside the ${th.place}.`, q: "What does this notice advise visitors to do?", opts: ["Leave bags near the entrance", "Look after their own items carefully", "Ask staff to carry bags"], ans: 1 },
+          { text: `STUDENT DISCOUNT\nShow a valid student card to get 25% off entry tickets!`, q: "Who can receive a 25% price reduction?", opts: ["Anyone visiting in groups", "Visitors with a current student ID", "Members only"], ans: 1 }
+        ],
+        passageTitle: `Exploring New Skills at the ${th.place.replace(/\b\w/g, c => c.toUpperCase())}`,
+        passage: `Last month, ${th.actor} decided to spend Saturday mornings learning new practical skills at the local ${th.place}. At the beginning, ${th.actor} felt slightly unsure because many tasks required careful attention and patience. Fortunately, the instructors provided clear instructions and encouraged everyone to ask questions whenever they faced difficulties. Using a ${th.item}, ${th.actor} practiced step by step and shared helpful tips with other participants. By the end of the four-week programme, ${th.actor} had gained valuable experience, made several supportive friends, and discovered how rewarding it feels to overcome challenges through steady effort.`,
+        readingQs: [
+          { q: `When did ${th.actor} attend activities at the ${th.place}?`, opts: ["On Saturday mornings", "Every Friday night", "During winter holidays only"], ans: 0 },
+          { q: `How did ${th.actor} feel at the start of the programme?`, opts: ["A little uncertain", "Completely bored", "Very angry"], ans: 0 },
+          { q: "How did the instructors help participants?", opts: ["They did all the work for them.", "They gave clear guidance and encouraged questions.", "They tested students every ten minutes."], ans: 1 },
+          { q: `What tool or item did ${th.actor} use during practice?`, opts: [`A ${th.item}`, "A musical drum", "A fishing rod"], ans: 0 },
+          { q: `What did ${th.actor} gain by the end of the four weeks?`, opts: ["A free overseas holiday", "Useful experience and new friends", "A job as a bus driver"], ans: 1 }
+        ],
+        clozeText: `Developing a new interest takes time, curiosity, and regular practice. When ${th.actor} first visited the ${th.place}, everything seemed unfamiliar, (1)______ the welcoming atmosphere quickly helped everyone relax. Having the right (2)______, such as a reliable ${th.item}, made each task much easier to complete. Whenever a small problem appeared, working together with teammates helped find a practical (3)______. Over time, ${th.actor} realised that careful preparation is (4)______ for achieving good results. Friends and family were (5)______ by the steady progress shown each week. Sharing this (6)______ with others also inspired classmates to try something new. In the end, ${th.actor} felt truly (7)______ of what the team had (8)______ together.`,
+        clozeQs: [
+          { opts: ["yet", "unless", "during", "until"], ans: 0 },
+          { opts: ["equipment", "pollution", "symptom", "luggage"], ans: 0 },
+          { opts: ["solution", "departure", "furniture", "salary"], ans: 0 },
+          { opts: ["essential", "guilty", "absent", "humid"], ans: 0 },
+          { opts: ["impressed", "miserable", "forbidden", "unemployed"], ans: 0 },
+          { opts: ["experience", "traffic", "illness", "currency"], ans: 0 },
+          { opts: ["proud", "jealous", "terrified", "noisy"], ans: 0 },
+          { opts: ["achieved", "postponed", "injured", "forgotten"], ans: 0 }
+        ],
+        story: {
+          title: `看圖寫故事：A Memorable Day at the ${th.place.replace(/\b\w/g, c => c.toUpperCase())}`,
+          frames: [
+            { emoji: "📅🎒", desc: `圖 1：${th.actor} 早上整理好 ${th.item}，滿懷期待地前往 ${th.place}。` },
+            { emoji: "🌧️⏰", desc: `圖 2：途中遇到突發狀況差點遲到，${th.actor} 冷靜改搭另一班車。` },
+            { emoji: "🤝💡", desc: `圖 3：抵達後與夥伴合作完成任務，克服了最困難的部分。` },
+            { emoji: "🌟😊", desc: `圖 4：活動圓滿結束，大家都稱讚 ${th.actor} 的表現。` }
+          ],
+          starter: `Last Saturday morning, ${th.actor} packed a ${th.item} and set off for the ${th.place}...`,
+          keywords: th.kw,
+          sample: `Last Saturday morning, ${th.actor} packed a ${th.item} and set off for the ${th.place}. Halfway there, an unexpected traffic delay threatened to make ${th.actor} late. Instead of panicking, ${th.actor} checked the timetable and quickly switched to the underground train, arriving just in time. Inside the ${th.place}, ${th.actor} worked closely with a partner, using the ${th.item} carefully and following every instruction. Although one step was challenging, their teamwork led to a brilliant result. By the afternoon, the instructor praised their effort, and ${th.actor} went home feeling confident and proud.`
+        }
+      });
+    });
+
+    const STORAGE_KEY = "pet_b1_quiz_records_v2";
+    let selectedLetter = "ALL";
+    let roundQuestions = [];
+    let currentQIndex = 0;
+    let score = 0;
+    let quizSeconds = 0;
+    let quizTimerId = null;
+    let currentExamIndex = 0;
+    let examSeconds = 0;
+    let examTimerId = null;
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      if (tabId === "history-tab") renderHistory();
+    }
+
+    function buildAlphaBar() {
+      const bar = document.getElementById("alpha-bar");
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      bar.innerHTML = "";
+      letters.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "alpha-btn" + (selectedLetter === ch ? " active" : "");
+        btn.textContent = ch;
+        btn.onclick = () => setLetter(ch);
+        bar.appendChild(btn);
+      });
+    }
+
+    function setLetter(ch) {
+      selectedLetter = ch;
+      buildAlphaBar();
+      startVocabRound();
+    }
+
+    function getFilteredVocab() {
+      if (selectedLetter === "ALL") return PET_VOCAB;
+      return PET_VOCAB.filter(item => item.en.toLowerCase().startsWith(selectedLetter.toLowerCase()));
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startVocabRound() {
+      clearInterval(quizTimerId);
+      quizSeconds = 0;
+      document.getElementById("q-timer").textContent = "⏱ 00:00";
+      quizTimerId = setInterval(() => {
+        quizSeconds++;
+        document.getElementById("q-timer").textContent = "⏱ " + formatTime(quizSeconds);
+      }, 1000);
+
+      const pool = getFilteredVocab();
+      const desired = parseInt(document.getElementById("count-select").value, 10);
+      if (pool.length === 0) {
+        document.getElementById("quiz-stage").innerHTML = `<div class="feedback no">字母 ${selectedLetter} 暫無單字，請切換其他字母或「全部單字」。</div>`;
+        return;
+      }
+      roundQuestions = shuffle(pool).slice(0, Math.min(desired, pool.length));
+      currentQIndex = 0;
+      score = 0;
+      renderVocabQuestion();
+    }
+
+    function renderVocabQuestion() {
+      const total = roundQuestions.length;
+      const item = roundQuestions[currentQIndex];
+      const mode = document.getElementById("mode-select").value;
+      const letterLabel = selectedLetter === "ALL" ? "全部 A–Z" : `開頭 ${selectedLetter}`;
+      document.getElementById("q-progress").textContent = `題目 ${currentQIndex + 1} / ${total}（${letterLabel}）`;
+      document.getElementById("q-score").textContent = `得分：${score} / ${total}`;
+
+      const stage = document.getElementById("quiz-stage");
+      if (mode === "zh2en_spell") {
+        stage.innerHTML = `
+          <div class="prompt-box">
+            <div class="prompt-tag">PET B1 中翻英拼字｜純中文出題（點擊中文可聽發音）</div>
+            <div class="prompt-main" onclick="speakText('${item.en.replace(/'/g, "\\'")}')">${item.zh} <span style="font-size:0.95rem; color:var(--muted);">(${item.pos})</span></div>
+            <div class="prompt-sub">請在下方輸入對應的英文單字（共 ${item.en.length} 個字母）</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="spell-input" type="text" placeholder="輸入英文單字後按 Enter 或點送出" onkeydown="if(event.key==='Enter') checkSpellAnswer()" autocomplete="off" autocapitalize="none" />
+            <button class="btn btn-primary" onclick="checkSpellAnswer()">送出答案</button>
+          </div>
+          <div id="q-feedback"></div>
+        `;
+        const inp = document.getElementById("spell-input");
+        if (inp) inp.focus();
+      } else if (mode === "zh2en_mc") {
+        const distractors = shuffle(PET_VOCAB.filter(v => v.en !== item.en)).slice(0, 3);
+        const choices = shuffle([item, ...distractors]);
+        stage.innerHTML = `
+          <div class="prompt-box">
+            <div class="prompt-tag">PET B1 中翻英選擇題｜純中文題目</div>
+            <div class="prompt-main">${item.zh} <span style="font-size:0.95rem; color:var(--muted);">(${item.pos})</span></div>
+            <div class="prompt-sub">選出正確的英文單字</div>
+          </div>
+          <div class="options-grid">
+            ${choices.map(c => `<button class="option-btn" onclick="checkMcAnswer(this, '${c.en.replace(/'/g, "\\'")}', '${item.en.replace(/'/g, "\\'")}')">${c.en}</button>`).join("")}
+          </div>
+          <div id="q-feedback"></div>
+        `;
+      } else {
+        const distractors = shuffle(PET_VOCAB.filter(v => v.zh !== item.zh)).slice(0, 3);
+        const choices = shuffle([item, ...distractors]);
+        speakText(item.en);
+        stage.innerHTML = `
+          <div class="prompt-box">
+            <div class="prompt-tag">PET B1 英翻中選擇題</div>
+            <div class="prompt-main" onclick="speakText('${item.en.replace(/'/g, "\\'")}')">🔊 ${item.en} <span style="font-size:0.95rem; color:var(--muted);">(${item.pos})</span></div>
+            <div class="prompt-sub">點擊單字可再次朗讀，選出正確中文意思</div>
+          </div>
+          <div class="options-grid">
+            ${choices.map(c => `<button class="option-btn" onclick="checkMcAnswer(this, '${c.zh.replace(/'/g, "\\'")}', '${item.zh.replace(/'/g, "\\'")}')">${c.zh}</button>`).join("")}
+          </div>
+          <div id="q-feedback"></div>
+        `;
+      }
+    }
+
+    function normalizeWord(w) {
+      return w.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkSpellAnswer() {
+      const inp = document.getElementById("spell-input");
+      if (!inp) return;
+      const ok = normalizeWord(inp.value) === normalizeWord(roundQuestions[currentQIndex].en);
+      const item = roundQuestions[currentQIndex];
+      if (ok) score++;
+      speakText(item.en);
+      showQuestionFeedback(ok, `正確答案：<strong>${item.en}</strong>（${item.zh}）<br/><span style="font-weight:400;">例句：${item.ex}</span>`);
+    }
+
+    function checkMcAnswer(btn, chosen, correct) {
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+      const item = roundQuestions[currentQIndex];
+      const ok = chosen === correct;
+      if (ok) {
+        score++;
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+        allBtns.forEach(b => {
+          if (b.textContent.trim() === correct) b.classList.add("correct");
+        });
+      }
+      speakText(item.en);
+      showQuestionFeedback(ok, `正確答案：<strong>${item.en}</strong> — ${item.zh}<br/><span style="font-weight:400;">例句：${item.ex}</span>`);
+    }
+
+    function showQuestionFeedback(ok, detailHtml) {
+      const total = roundQuestions.length;
+      document.getElementById("q-score").textContent = `得分：${score} / ${total}`;
+      const isLast = currentQIndex >= total - 1;
+      document.getElementById("q-feedback").innerHTML = `
+        <div class="feedback ${ok ? "ok" : "no"}">
+          <div>${ok ? "✅ 答對了！" : "❌ 再接再厲！"} ${detailHtml}</div>
+          <div style="margin-top:10px;">
+            <button class="btn ${isLast ? "btn-success" : "btn-primary"} btn-sm" onclick="${isLast ? "finishVocabRound()" : "nextVocabQuestion()"}">
+              ${isLast ? "🏁 完成本回合並記錄成績" : "下一題 ➔"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextVocabQuestion() {
+      currentQIndex++;
+      renderVocabQuestion();
+    }
+
+    function finishVocabRound() {
+      clearInterval(quizTimerId);
+      const total = roundQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      saveRecord({
+        type: `PET 單字測驗（${selectedLetter === "ALL" ? "A–Z" : selectedLetter}）`,
+        scoreText: `${score}/${total} (${pct}%)`,
+        pct,
+        duration: formatTime(quizSeconds),
+        passed: pct >= 75
+      });
+      document.getElementById("quiz-stage").innerHTML = `
+        <div class="feedback ok">
+          <h3 style="margin-top:0;">🎉 本回合單字測驗完成！</h3>
+          <p>得分：<strong>${score} / ${total}（${pct}%）</strong>｜耗時：<strong>${formatTime(quizSeconds)}</strong></p>
+          <button class="btn btn-primary" onclick="startVocabRound()">再測驗一回合</button>
+        </div>
+      `;
+    }
+
+    // 30 份完整模擬檢定渲染與批改
+    function buildExamSelector() {
+      const box = document.getElementById("exam-selector");
+      box.innerHTML = "";
+      ALL_EXAMS.forEach((ex, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "exam-card" + (idx === currentExamIndex ? " active" : "");
+        btn.innerHTML = `<div style="font-weight:800; color:var(--primary-dark);">試卷 ${String(idx + 1).padStart(2, "0")}</div><div style="font-size:0.86rem; margin-top:2px;">${ex.title.replace(/^\d+\s*/, "")}</div>`;
+        btn.onclick = () => renderMockExam(idx);
+        box.appendChild(btn);
+      });
+    }
+
+    function updateWordCount() {
+      const txt = document.getElementById("story-textarea").value.trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById("word-count-badge").textContent = `目前字數：${words} 字（PET 建議 90–120 字）`;
+    }
+
+    function renderMockExam(idx) {
+      currentExamIndex = idx;
+      buildExamSelector();
+      clearInterval(examTimerId);
+      examSeconds = 0;
+      document.getElementById("exam-timer").textContent = "⏱ 00:00";
+      examTimerId = setInterval(() => {
+        examSeconds++;
+        document.getElementById("exam-timer").textContent = "⏱ " + formatTime(examSeconds);
+      }, 1000);
+
+      const ex = ALL_EXAMS[idx];
+      document.getElementById("exam-title-bar").textContent = `PET 模擬試卷 ${ex.title}（18 題閱讀＋1 篇看圖寫作）`;
+      document.getElementById("exam-result").innerHTML = "";
+
+      let html = `<div class="section-header">Part 1：告示與短訊息閱讀理解（共 5 題，每題 4 分，合計 20 分）</div>`;
+      ex.notices.forEach((n, i) => {
+        html += `
+          <div class="exam-q">
+            <div class="notice-card">${n.text}</div>
+            <div style="font-weight:700;">第 ${i + 1} 題：${n.q}</div>
+            ${n.opts.map((opt, oi) => `
+              <label class="mc-choice">
+                <input type="radio" name="p1-q-${i}" value="${oi}" />
+                <span>${String.fromCharCode(65 + oi)}. ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="section-header">Part 2：B1 長篇短文閱讀理解（共 5 題，每題 5 分，合計 25 分）</div>
+        <div class="passage-box">
+          <h3 style="margin-top:0; color:var(--primary-dark);">📖 ${ex.passageTitle}</h3>
+          <div>${ex.passage}</div>
+        </div>
+      `;
+      ex.readingQs.forEach((rq, i) => {
+        html += `
+          <div class="exam-q">
+            <div style="font-weight:700;">第 ${i + 6} 題：${rq.q}</div>
+            ${rq.opts.map((opt, oi) => `
+              <label class="mc-choice">
+                <input type="radio" name="p2-q-${i}" value="${oi}" />
+                <span>${String.fromCharCode(65 + oi)}. ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="section-header">Part 3：閱讀綜合克漏字（共 8 題，每題 4 分，合計 32 分）</div>
+        <div class="passage-box">${ex.clozeText}</div>
+      `;
+      ex.clozeQs.forEach((cq, i) => {
+        html += `
+          <div class="exam-q">
+            <div style="font-weight:700;">空格 (${i + 1}) 應填入哪個單字？</div>
+            <div class="options-grid" style="margin-top:8px; margin-bottom:0;">
+              ${cq.opts.map((opt, oi) => `
+                <label class="mc-choice" style="margin-top:0;">
+                  <input type="radio" name="p3-q-${i}" value="${oi}" />
+                  <span>${String.fromCharCode(65 + oi)}. ${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="section-header">Part 4：看圖寫故事實戰 Writing Part 2（滿分 23 分｜建議約 100 字）</div>
+        <div class="exam-q">
+          <div style="font-weight:800; font-size:1.05rem; color:var(--primary-dark);">${ex.story.title}</div>
+          <div class="story-frames">
+            ${ex.story.frames.map(f => `
+              <div class="frame-box">
+                <span class="frame-emoji">${f.emoji}</span>
+                <div style="font-size:0.88rem; font-weight:600;">${f.desc}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div style="margin:8px 0;">
+            <strong>建議使用 PET 關鍵字：</strong>
+            ${ex.story.keywords.map(k => `<span class="kw-chip">${k}</span>`).join("")}
+          </div>
+          <div style="background:#eff6ff; padding:10px 12px; border-radius:8px; margin-bottom:10px; font-size:0.94rem;">
+            <strong>故事開頭引導句（可直接接續撰寫）：</strong><br/>
+            <em>"${ex.story.starter}"</em>
+          </div>
+          <textarea id="story-textarea" rows="6" oninput="updateWordCount()" placeholder="請在此輸入英文故事（約 90–120 字）...">${ex.story.starter} </textarea>
+          <div id="word-count-badge" style="margin-top:6px; font-size:0.88rem; font-weight:700; color:var(--primary);">目前字數：14 字（PET 建議 90–120 字）</div>
+        </div>
+      `;
+
+      document.getElementById("exam-body").innerHTML = html;
+      updateWordCount();
+    }
+
+    function submitMockExam() {
+      clearInterval(examTimerId);
+      const ex = ALL_EXAMS[currentExamIndex];
+      let earned = 0;
+      let reviewHtml = "";
+
+      // Part 1 (5題 x 4分 = 20分)
+      ex.notices.forEach((n, i) => {
+        const chosen = document.querySelector(`input[name="p1-q-${i}"]:checked`);
+        const val = chosen ? parseInt(chosen.value, 10) : -1;
+        const ok = val === n.ans;
+        if (ok) earned += 4;
+        reviewHtml += `<div style="padding:5px 0; border-bottom:1px dashed #cbd5e1;">${ok ? "✅" : "❌"} <strong>Part 1 第 ${i + 1} 題</strong>：正解為 <strong>${String.fromCharCode(65 + n.ans)}. ${n.opts[n.ans]}</strong></div>`;
+      });
+
+      // Part 2 (5題 x 5分 = 25分)
+      ex.readingQs.forEach((rq, i) => {
+        const chosen = document.querySelector(`input[name="p2-q-${i}"]:checked`);
+        const val = chosen ? parseInt(chosen.value, 10) : -1;
+        const ok = val === rq.ans;
+        if (ok) earned += 5;
+        reviewHtml += `<div style="padding:5px 0; border-bottom:1px dashed #cbd5e1;">${ok ? "✅" : "❌"} <strong>Part 2 第 ${i + 6} 題</strong>：正解為 <strong>${String.fromCharCode(65 + rq.ans)}. ${rq.opts[rq.ans]}</strong></div>`;
+      });
+
+      // Part 3 (8題 x 4分 = 32分)
+      ex.clozeQs.forEach((cq, i) => {
+        const chosen = document.querySelector(`input[name="p3-q-${i}"]:checked`);
+        const val = chosen ? parseInt(chosen.value, 10) : -1;
+        const ok = val === cq.ans;
+        if (ok) earned += 4;
+        reviewHtml += `<div style="padding:5px 0; border-bottom:1px dashed #cbd5e1;">${ok ? "✅" : "❌"} <strong>Part 3 空格 (${i + 1})</strong>：正解為 <strong>${cq.opts[cq.ans]}</strong></div>`;
+      });
+
+      // Part 4 看圖寫作自動評分 (滿分 23 分)
+      const storyText = document.getElementById("story-textarea").value.trim();
+      const words = storyText ? storyText.split(/\s+/).length : 0;
+      const lowerStory = storyText.toLowerCase();
+      const usedKws = ex.story.keywords.filter(k => lowerStory.includes(k.toLowerCase()));
+      const sentenceCount = (storyText.match(/[.!?]+/g) || []).length;
+
+      let writingScore = 0;
+      let writingComment = "";
+      if (words < 25) {
+        writingScore = 3;
+        writingComment = "字數過少，建議至少寫滿 90 字並完整描述四格圖畫情節。";
+      } else {
+        const lenPts = words >= 85 && words <= 145 ? 11 : (words >= 55 ? 7 : 4);
+        const kwPts = Math.min(8, usedKws.length * 2);
+        const structPts = sentenceCount >= 4 ? 4 : 2;
+        writingScore = Math.min(23, lenPts + kwPts + structPts);
+        writingComment = `共寫了 ${words} 字（${sentenceCount} 個完整句子），成功運用 ${usedKws.length}/${ex.story.keywords.length} 個提示關鍵字（${usedKws.join(", ") || "無"}）。`;
+      }
+      earned += writingScore;
+
+      saveRecord({
+        type: `PET 試卷 ${ex.title}`,
+        scoreText: `${earned} / 100 分`,
+        pct: earned,
+        duration: formatTime(examSeconds),
+        passed: earned >= 70
+      });
+
+      document.getElementById("exam-result").innerHTML = `
+        <div class="feedback ${earned >= 70 ? "ok" : "warn"}">
+          <h3 style="margin-top:0;">🏆 PET 模擬試卷 ${ex.title} 成績報告</h3>
+          <p>總得分：<strong>${earned} / 100 分</strong>（閱讀克漏字 ${earned - writingScore}/77 分 ＋ 看圖寫作 ${writingScore}/23 分）｜耗時：<strong>${formatTime(examSeconds)}</strong></p>
+          <div style="background:#fff; color:var(--text); padding:12px 14px; border-radius:10px; margin-top:10px;">
+            <h4 style="margin:0 0 8px;">✍️ Part 4 看圖寫作自動批改與參考範文</h4>
+            <p style="margin:0 0 8px; font-weight:600; color:var(--primary-dark);">評語：${writingComment}</p>
+            <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px 12px; border-radius:8px; font-size:0.94rem;">
+              <strong>🌟 B1 高分參考範文：</strong><br/>
+              ${ex.story.sample}
+            </div>
+            <h4 style="margin:14px 0 6px;">📋 Part 1 – Part 3 閱讀與克漏字逐題正解</h4>
+            ${reviewHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveRecord(entry) {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+      const timeStr = now.toLocaleString("zh-TW", { hour12: false });
+      list.unshift({ ...entry, dateStr, timeStr });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 120)));
+    }
+
+    function renderHistory() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const today = new Date().toISOString().slice(0, 10);
+      const todayCount = list.filter(r => r.dateStr === today).length;
+      const avg = list.length ? Math.round(list.reduce((s, r) => s + r.pct, 0) / list.length) : 0;
+      const best = list.length ? Math.max(...list.map(r => r.pct)) : 0;
+
+      document.getElementById("stat-total-runs").textContent = list.length;
+      document.getElementById("stat-today-runs").textContent = todayCount;
+      document.getElementById("stat-avg-score").textContent = avg + "%";
+      document.getElementById("stat-best-score").textContent = best + "%";
+
+      const tbody = document.getElementById("history-tbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">尚無測驗紀錄，快去完成一回合單字測驗或 PET 模擬試卷吧！</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td>${r.timeStr}</td>
+          <td>${r.type}</td>
+          <td><strong>${r.scoreText}</strong></td>
+          <td>${r.duration}</td>
+          <td><span class="${r.passed ? "pill-ok" : "pill-no"}">${r.passed ? "通過 (≥70分)" : "繼續加油"}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function clearHistory() {
+      if (confirm("確定要清除本機所有 PET 測驗與模考紀錄嗎？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+      }
+    }
+
+    function downloadOfflineHtml() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    buildAlphaBar();
+    startVocabRound();
+    buildExamSelector();
+    renderMockExam(0);
+    renderHistory();
+  </script>
+</body>
+</html>
